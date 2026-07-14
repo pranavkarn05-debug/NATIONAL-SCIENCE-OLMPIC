@@ -1,0 +1,240 @@
+/* ==========================
+ National Science Olympiad
+ script.js
+========================== */
+
+// ---------- Registration ----------
+
+function registerStudent(){
+
+let name=document.getElementById("name").value;
+let father=document.getElementById("father").value;
+let mobile=document.getElementById("mobile").value;
+let otp=document.getElementById("otp").value;
+
+if(name=="" || father=="" || mobile==""){
+alert("Please fill all details.");
+return;
+}
+
+if(mobile.length!=10){
+alert("Invalid Mobile Number");
+return;
+}
+
+if(otp!=mobile.slice(-3)){
+alert("OTP should be last 3 digits of Mobile Number");
+return;
+}
+
+let studentID="NSO"+Math.floor(Math.random()*900000+100000);
+
+let student={
+id:studentID,
+name:name,
+father:father,
+mobile:mobile
+};
+
+localStorage.setItem("student",JSON.stringify(student));
+
+alert("Registration Successful\nStudent ID : "+studentID);
+
+window.location.href="login.html";
+
+}
+
+// ---------- Login ----------
+
+function loginStudent(){
+
+let id=document.getElementById("studentid").value;
+let otp=document.getElementById("otp").value;
+
+let student=JSON.parse(localStorage.getItem("student"));
+
+if(student==null){
+
+alert("No Student Registered.");
+
+return;
+
+}
+
+if(id==student.id && otp==student.mobile.slice(-3)){
+
+window.location.href="exam.html";
+
+}else{
+
+alert("Invalid Student ID or OTP");
+
+}
+
+}
+
+// ---------- Questions ----------
+
+let currentQuestion=0;
+
+let score=0;
+
+const correctAnswers=[
+
+1,
+1,
+1,
+1,
+1,
+0,
+1,
+1,
+2,
+0,
+0,
+0,
+2,
+3,
+1,
+0,
+1,
+1,
+1,
+2,
+0,
+2,
+1,
+1,
+1
+
+];
+
+// ---------- Next Question ----------
+
+function nextQuestion(){
+
+let options=document.getElementsByName("answer");
+
+let selected=-1;
+
+for(let i=0;i<options.length;i++){
+
+if(options[i].checked){
+
+selected=i;
+
+}
+
+}
+
+if(selected==-1){
+
+alert("Please Select an Answer");
+
+return;
+
+}
+
+if(selected==correctAnswers[currentQuestion]){
+
+score+=4;
+
+}
+
+currentQuestion++;
+
+if(currentQuestion>=25){
+
+finishExam();
+
+return;
+
+}
+
+loadQuestion();
+
+}
+
+// ---------- Timer ----------
+
+let time=30;
+
+let timer=setInterval(function(){
+
+let box=document.getElementById("timer");
+
+if(box){
+
+box.innerHTML=time;
+
+}
+
+time--;
+
+if(time<0){
+
+time=30;
+
+nextQuestion();
+
+}
+
+},1000);
+
+// ---------- Finish ----------
+
+function finishExam(){
+
+clearInterval(timer);
+
+localStorage.setItem("score",score);
+
+window.location.href="result.html";
+
+}
+
+// ---------- Result ----------
+
+function loadResult(){
+
+let marks=localStorage.getItem("score");
+
+if(marks==null){
+
+return;
+
+}
+
+document.getElementById("marks").innerHTML=marks+" / 100";
+
+document.getElementById("correct").innerHTML=marks/4;
+
+document.getElementById("wrong").innerHTML=25-(marks/4);
+
+document.getElementById("percent").innerHTML=marks+"%";
+
+if(marks>=40){
+
+document.getElementById("result").innerHTML="PASS";
+
+document.getElementById("result").className="pass";
+
+}else{
+
+document.getElementById("result").innerHTML="FAIL";
+
+document.getElementById("result").className="fail";
+
+}
+
+}
+
+// ---------- Logout ----------
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href="index.html";
+
+}

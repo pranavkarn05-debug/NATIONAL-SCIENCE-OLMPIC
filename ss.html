@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSO Exam</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#eef5ff;
+margin:0;
+}
+
+header{
+background:#0066ff;
+color:white;
+padding:15px;
+text-align:center;
+font-size:28px;
+}
+
+.container{
+max-width:800px;
+margin:30px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+#timer{
+float:right;
+background:red;
+color:white;
+padding:8px 15px;
+border-radius:5px;
+font-size:20px;
+}
+
+.question{
+font-size:22px;
+margin-top:20px;
+}
+
+.option{
+display:block;
+margin:12px 0;
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+cursor:pointer;
+}
+
+button{
+padding:12px 25px;
+background:#0066ff;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:18px;
+margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+National Science Olympiad
+<span id="timer">30</span>
+</header>
+
+<div class="container">
+
+<h2 id="qno">Question 1 / 13</h2>
+
+<div class="question" id="question"></div>
+
+<div id="options"></div>
+
+<button onclick="nextQuestion()">Next</button>
+
+</div>
+
+<script>
+
+const questions=[
+
+{
+q:"1. What is the source of energy for Earth?",
+o:["Moon","Sun","Mars","Stars"]
+},
+
+{
+q:"2. Name the process by which plants make food.",
+o:["Respiration","Photosynthesis","Digestion","Evaporation"]
+},
+
+{
+q:"3. What is the largest planet in our solar system?",
+o:["Earth","Jupiter","Mars","Saturn"]
+},
+
+{
+q:"4. Which gas do humans need for breathing?",
+o:["Hydrogen","Oxygen","Nitrogen","Carbon Dioxide"]
+},
+
+{
+q:"5. What is the boiling point of water?",
+o:["90°C","100°C","120°C","80°C"]
+},
+
+{
+q:"6. Name the three states of matter.",
+o:["Solid Liquid Gas","Fire Water Air","Ice Steam Water","Earth Air Water"]
+},
+
+{
+q:"7. Why do we see a rainbow?",
+o:[
+"Reflection",
+"Refraction and dispersion of sunlight",
+"Clouds",
+"Moonlight"
+]
+},
+
+{
+q:"8. What is the function of the heart?",
+o:[
+"Digest food",
+"Pump blood",
+"Control bones",
+"Produce oxygen"
+]
+},
+
+{
+q:"9. Which vitamin is produced by sunlight?",
+o:[
+"Vitamin A",
+"Vitamin C",
+"Vitamin D",
+"Vitamin B"
+]
+},
+
+{
+q:"10. Chemical formula of water?",
+o:[
+"H2O",
+"CO2",
+"O2",
+"H2SO4"
+]
+},
+
+{
+q:"11. What is photosynthesis?",
+o:[
+"Plant food making process",
+"Animal breathing",
+"Water cycle",
+"Digestion"
+]
+},
+
+{
+q:"12. Define force.",
+o:[
+"Push or Pull",
+"Energy",
+"Heat",
+"Light"
+]
+},
+
+{
+q:"13. Renewable resources are...",
+o:[
+"Coal",
+"Petrol",
+"Resources that can be replaced",
+"Plastic"
+]
+}
+
+];
+
+let current=0;
+
+function loadQuestion(){
+
+document.getElementById("qno").innerHTML="Question "+(current+1)+" / "+questions.length;
+
+document.getElementById("question").innerHTML=questions[current].q;
+
+let html="";
+
+questions[current].o.forEach(function(opt){
+
+html+=`
+<label class="option">
+<input type="radio" name="ans">
+${opt}
+</label>
+`;
+
+});
+
+document.getElementById("options").innerHTML=html;
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current>=questions.length){
+
+alert("Part 3A Completed.\nNext Part will contain Questions 14-25.");
+
+return;
+
+}
+
+loadQuestion();
+
+resetTimer();
+
+}
+
+let time=30;
+
+let timer=document.getElementById("timer");
+
+setInterval(function(){
+
+time--;
+
+timer.innerHTML=time;
+
+if(time==0){
+
+nextQuestion();
+
+}
+
+},1000);
+
+function resetTimer(){
+
+time=30;
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

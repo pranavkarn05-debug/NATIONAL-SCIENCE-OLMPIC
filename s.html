@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSO Student Login</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef5ff;
+}
+
+header{
+background:linear-gradient(90deg,#0066ff,#ffcc00,#ff8800);
+padding:20px;
+text-align:center;
+font-size:32px;
+font-weight:bold;
+color:white;
+}
+
+.container{
+width:90%;
+max-width:500px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+h2{
+text-align:center;
+color:#0066ff;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:12px 0;
+font-size:16px;
+border:2px solid #ccc;
+border-radius:8px;
+}
+
+input:focus{
+border-color:#0066ff;
+outline:none;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#0066ff;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#004ec2;
+}
+
+.instructions{
+margin-top:20px;
+background:#fff7cc;
+padding:15px;
+border-left:5px solid orange;
+border-radius:8px;
+}
+
+.instructions ul{
+padding-left:20px;
+}
+
+footer{
+margin-top:50px;
+background:#222;
+color:white;
+text-align:center;
+padding:15px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+National Science Olympiad (NSO)
+</header>
+
+<div class="container">
+
+<h2>Student Login</h2>
+
+<input type="text" id="studentid" placeholder="Student ID">
+
+<input type="text" id="otp" maxlength="3" placeholder="Last 3 Digits of Mobile Number">
+
+<button onclick="login()">
+Login & Start Exam
+</button>
+
+<div class="instructions">
+
+<b>Exam Instructions</b>
+
+<ul>
+<li>Total Questions : 25</li>
+<li>Each Question : 4 Marks</li>
+<li>Time : 30 Seconds Per Question</li>
+<li>Auto Submit After Last Question</li>
+<li>No Negative Marking</li>
+</ul>
+
+</div>
+
+</div>
+
+<footer>
+© National Science Olympiad
+</footer>
+
+<script>
+
+function login(){
+
+let id=document.getElementById("studentid").value;
+let otp=document.getElementById("otp").value;
+
+if(id=="" || otp==""){
+alert("Please fill all fields.");
+return;
+}
+
+if(otp.length!=3){
+alert("OTP must contain 3 digits.");
+return;
+}
+
+alert("Login Successful!");
+
+window.location.href="exam.html";
+
+}
+
+</script>
+
+</body>
+</html>

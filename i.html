@@ -1,0 +1,257 @@
+/* ===================================
+   National Science Olympiad
+   admin.js
+=================================== */
+
+// ----------------------
+// Admin Login
+// ----------------------
+
+const ADMIN_MOBILE = "9876543210";
+const ADMIN_PASSWORD = "admin123";
+
+function adminLogin(){
+
+let mobile=document.getElementById("mobile").value.trim();
+let password=document.getElementById("password").value.trim();
+
+if(mobile===ADMIN_MOBILE && password===ADMIN_PASSWORD){
+
+localStorage.setItem("adminLogin","true");
+
+alert("Admin Login Successful");
+
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+loadStudents();
+
+}else{
+
+alert("Invalid Mobile Number or Password");
+
+}
+
+}
+
+// ----------------------
+// Logout
+// ----------------------
+
+function adminLogout(){
+
+localStorage.removeItem("adminLogin");
+
+location.reload();
+
+}
+
+// ----------------------
+// Load Students
+// ----------------------
+
+function loadStudents(){
+
+let table=document.getElementById("studentTable");
+
+if(!table) return;
+
+table.innerHTML="";
+
+let student=JSON.parse(localStorage.getItem("student"));
+
+if(student){
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${student.id}</td>
+
+<td>${student.name}</td>
+
+<td>${student.mobile}</td>
+
+<td>Registered</td>
+
+<td>${localStorage.getItem("score") || "-"}</td>
+
+</tr>
+
+`;
+
+}
+
+}
+
+// ----------------------
+// Freeze Registration
+// ----------------------
+
+function freezeRegistration(){
+
+localStorage.setItem("registration","closed");
+
+alert("Registration Closed");
+
+}
+
+// ----------------------
+// Open Registration
+// ----------------------
+
+function openRegistration(){
+
+localStorage.setItem("registration","open");
+
+alert("Registration Opened");
+
+}
+
+// ----------------------
+// Freeze Exam
+// ----------------------
+
+function freezeExam(){
+
+localStorage.setItem("exam","closed");
+
+alert("Exam Closed");
+
+}
+
+// ----------------------
+// Open Exam
+// ----------------------
+
+function openExam(){
+
+localStorage.setItem("exam","open");
+
+alert("Exam Opened");
+
+}
+
+// ----------------------
+// Add Question
+// ----------------------
+
+function addQuestion(){
+
+let question=prompt("Enter Question");
+
+if(question==null || question=="") return;
+
+let list=JSON.parse(localStorage.getItem("questions")) || [];
+
+list.push(question);
+
+localStorage.setItem("questions",JSON.stringify(list));
+
+alert("Question Added");
+
+}
+
+// ----------------------
+// View Questions
+// ----------------------
+
+function viewQuestions(){
+
+let list=JSON.parse(localStorage.getItem("questions")) || [];
+
+if(list.length==0){
+
+alert("No Questions Added");
+
+return;
+
+}
+
+let text="Questions\n\n";
+
+list.forEach(function(q,i){
+
+text+=(i+1)+". "+q+"\n";
+
+});
+
+alert(text);
+
+}
+
+// ----------------------
+// Delete Last Question
+// ----------------------
+
+function deleteQuestion(){
+
+let list=JSON.parse(localStorage.getItem("questions")) || [];
+
+if(list.length==0){
+
+alert("No Questions");
+
+return;
+
+}
+
+list.pop();
+
+localStorage.setItem("questions",JSON.stringify(list));
+
+alert("Last Question Deleted");
+
+}
+
+// ----------------------
+// Generate Certificate
+// ----------------------
+
+function generateCertificate(){
+
+let student=JSON.parse(localStorage.getItem("student"));
+
+if(student==null){
+
+alert("No Student Found");
+
+return;
+
+}
+
+alert(
+
+"Certificate Generated\n\n"+
+
+"Student : "+student.name+
+
+"\nID : "+student.id+
+
+"\nCongratulations!"
+
+);
+
+}
+
+// ----------------------
+// Dashboard
+// ----------------------
+
+window.onload=function(){
+
+if(localStorage.getItem("adminLogin")=="true"){
+
+if(document.getElementById("login"))
+
+document.getElementById("login").style.display="none";
+
+if(document.getElementById("dashboard"))
+
+document.getElementById("dashboard").style.display="block";
+
+loadStudents();
+
+}
+
+}

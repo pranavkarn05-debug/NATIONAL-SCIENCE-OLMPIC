@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>National Science Olympiad</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2f8ff;
+}
+
+header{
+background:linear-gradient(90deg,#0066ff,#ffcc00,#ff8800);
+padding:20px;
+text-align:center;
+color:white;
+font-size:35px;
+font-weight:bold;
+}
+
+.container{
+width:90%;
+max-width:700px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#0066ff;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:2px solid #ddd;
+border-radius:8px;
+font-size:16px;
+}
+
+input:focus,
+textarea:focus{
+border-color:#0066ff;
+outline:none;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#0066ff;
+color:white;
+border:none;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#004ec2;
+}
+
+.note{
+background:#fff6cc;
+padding:10px;
+border-left:5px solid orange;
+margin-bottom:20px;
+border-radius:8px;
+}
+
+#success{
+display:none;
+margin-top:20px;
+background:#d4ffd4;
+padding:20px;
+border-radius:10px;
+text-align:center;
+font-size:18px;
+}
+
+footer{
+margin-top:40px;
+background:#222;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+National Science Olympiad (NSO)
+
+</header>
+
+<div class="container">
+
+<div class="note">
+
+<b>Instructions</b>
+
+<ul>
+
+<li>Fill all details correctly.</li>
+
+<li>OTP = Last 3 digits of your Mobile Number.</li>
+
+<li>Student ID will be generated automatically.</li>
+
+</ul>
+
+</div>
+
+<h2>Student Registration</h2>
+
+<form id="regForm">
+
+<input type="text" id="name" placeholder="Student Name" required>
+
+<input type="text" id="father" placeholder="Father's Name" required>
+
+<input type="text" id="mother" placeholder="Mother's Name" required>
+
+<input type="date" id="dob" required>
+
+<textarea id="address" placeholder="Address" required></textarea>
+
+<input type="tel" id="mobile" maxlength="10" placeholder="Mobile Number" required>
+
+<input type="text" id="otp" maxlength="3" placeholder="Enter Last 3 Digits (OTP)" required>
+
+<button type="submit">
+
+Register Now
+
+</button>
+
+</form>
+
+<div id="success">
+
+<h3>Registration Successful 🎉</h3>
+
+<br>
+
+Your Student ID is
+
+<h2 id="studentID"></h2>
+
+<br>
+
+Please save your Student ID.
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 National Science Olympiad
+
+</footer>
+
+<script>
+
+document.getElementById("regForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let mobile=document.getElementById("mobile").value;
+
+let otp=document.getElementById("otp").value;
+
+if(mobile.length!=10){
+
+alert("Enter Valid Mobile Number");
+
+return;
+
+}
+
+let last3=mobile.slice(-3);
+
+if(last3!=otp){
+
+alert("OTP should be last 3 digits of Mobile Number.");
+
+return;
+
+}
+
+let id="NSO"+Math.floor(100000+Math.random()*900000);
+
+document.getElementById("studentID").innerHTML=id;
+
+document.getElementById("success").style.display="block";
+
+document.getElementById("regForm").reset();
+
+window.scrollTo(0,document.body.scrollHeight);
+
+});
+
+</script>
+
+</body>
+</html>
